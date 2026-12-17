@@ -1,515 +1,508 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deal or No Deal — CRE Edition</title>
-  <style>
-      :root {
-            --navy: #0f2027;
-            --teal: #2c5364;
-            --teal-light: #4d7c8a;
-            --bg: #eef3f5;
-            --green: #1e8a4c;
-            --red: #c0392b;
-            --amber: #b8860b;
-            --card-shadow: 0 8px 24px rgba(0,0,0,.14);
-      }
-      * { box-sizing: border-box; }
-      body {
-            margin: 0;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            background: var(--bg);
-            color: #17242b;
-      }
-      header {
-            background: linear-gradient(135deg, var(--navy), var(--teal));
-            color: #fff;
-            padding: 18px 20px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-      }
-      header h1 {
-            margin: 0;
-            font-size: 1.3rem;
-      }
-      header .stats {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-            font-size: 0.9rem;
-      }
-      header .stats div { text-align: center; }
-      header .stats .val { font-weight: 700; font-size: 1.05rem; display: block; }
-      .mood-badge {
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: .03em;
-      }
-      main {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 24px 16px 60px;
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 24px;
-      }
-      @media (max-width: 800px) {
-            main { grid-template-columns: 1fr; }
-      }
-      .panel {
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: var(--card-shadow);
-            padding: 22px;
-      }
-      .panel h2 {
-            margin-top: 0;
-            font-size: 1.1rem;
-            color: var(--navy);
-      }
-      .deal-type {
-            display: inline-block;
-            background: var(--teal);
-            color: #fff;
-            padding: 4px 12px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-      }
-      .deal-name { font-size: 1.3rem; font-weight: 700; margin: 4px 0 2px; }
-      .deal-loc { color: #6c7a81; margin-bottom: 14px; }
-      .deal-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px 20px;
-            margin-bottom: 14px;
-      }
-      .deal-grid .label { font-size: 0.75rem; text-transform: uppercase; color: #6c7a81; letter-spacing: .04em; }
-      .deal-grid .value { font-weight: 700; font-size: 1.05rem; }
-      .flags { list-style: none; padding: 0; margin: 10px 0 18px; }
-      .flags li {
-            padding: 6px 10px;
-            border-radius: 6px;
-            margin-bottom: 6px;
-            font-size: 0.88rem;
-      }
-      .flag-good { background: #e5f6ec; color: var(--green); }
-      .flag-bad { background: #fbe9e7; color: var(--red); }
-      .btn-row { display: flex; gap: 12px; margin-top: 16px; }
-      button {
-            cursor: pointer;
-            border: none;
-            border-radius: 8px;
-            padding: 12px 18px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            transition: transform .08s ease, opacity .15s ease;
-      }
-      button:active { transform: scale(0.97); }
-      .btn-buy { background: var(--green); color: #fff; flex: 1; }
-      .btn-pass { background: #e1e5ea; color: #17242b; flex: 1; }
-      .btn-buy:disabled { opacity: 0.45; cursor: not-allowed; }
-      .btn-sell {
-            background: var(--amber); color: #fff; font-size: 0.78rem;
-            padding: 6px 10px; border-radius: 6px;
-      }
-      .btn-restart { background: var(--navy); color: #fff; margin-top: 10px; }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deal or No Deal — CRE Edition</title>
+<style>
+  :root {
+    --navy: #0f2027;
+    --teal: #2c5364;
+    --teal-light: #4d7c8a;
+    --bg: #eef3f5;
+    --green: #1e8a4c;
+    --red: #c0392b;
+    --amber: #b8860b;
+    --card-shadow: 0 8px 24px rgba(0,0,0,.14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: #17242b;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--teal));
+    color: #fff;
+    padding: 18px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+  header .stats {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+  }
+  header .stats div { text-align: center; }
+  header .stats .val { font-weight: 700; font-size: 1.05rem; display: block; }
+  .mood-badge {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 800px) {
+    main { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    padding: 22px;
+  }
+  .panel h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    color: var(--navy);
+  }
+  .deal-type {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .deal-name { font-size: 1.3rem; font-weight: 700; margin: 4px 0 2px; }
+  .deal-loc { color: #6c7a81; margin-bottom: 14px; }
+  .deal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 20px;
+    margin-bottom: 14px;
+  }
+  .deal-grid .label { font-size: 0.75rem; text-transform: uppercase; color: #6c7a81; letter-spacing: .04em; }
+  .deal-grid .value { font-weight: 700; font-size: 1.05rem; }
+  .flags { list-style: none; padding: 0; margin: 10px 0 18px; }
+  .flags li {
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+  }
+  .flag-good { background: #e5f6ec; color: var(--green); }
+  .flag-bad { background: #fbe9e7; color: var(--red); }
+  .btn-row { display: flex; gap: 12px; margin-top: 16px; }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: transform .08s ease, opacity .15s ease;
+  }
+  button:active { transform: scale(0.97); }
+  .btn-buy { background: var(--green); color: #fff; flex: 1; }
+  .btn-pass { background: #e1e5ea; color: #17242b; flex: 1; }
+  .btn-buy:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-sell {
+    background: var(--amber); color: #fff; font-size: 0.78rem;
+    padding: 6px 10px; border-radius: 6px;
+  }
+  .btn-restart { background: var(--navy); color: #fff; margin-top: 10px; }
 
-      .portfolio-item {
-            border: 1px solid #e1e5ea;
-            border-radius: 8px;
-            padding: 10px 12px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-      }
-      .portfolio-item .pi-name { font-weight: 700; font-size: 0.92rem; }
-      .portfolio-item .pi-meta { font-size: 0.78rem; color: #6c7a81; }
-      .empty-note { color: #6c7a81; font-size: 0.9rem; font-style: italic; }
+  .portfolio-item {
+    border: 1px solid #e1e5ea;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .portfolio-item .pi-name { font-weight: 700; font-size: 0.92rem; }
+  .portfolio-item .pi-meta { font-size: 0.78rem; color: #6c7a81; }
+  .empty-note { color: #6c7a81; font-size: 0.9rem; font-style: italic; }
 
-      .log { max-height: 160px; overflow-y: auto; font-size: 0.85rem; margin-top: 10px; border-top: 1px dashed #e1e5ea; padding-top: 10px; }
-      .log div { margin-bottom: 6px; }
-      .log .pos { color: var(--green); }
-      .log .neg { color: var(--red); }
+  .log { max-height: 160px; overflow-y: auto; font-size: 0.85rem; margin-top: 10px; border-top: 1px dashed #e1e5ea; padding-top: 10px; }
+  .log div { margin-bottom: 6px; }
+  .log .pos { color: var(--green); }
+  .log .neg { color: var(--red); }
 
-      .overlay {
-            position: fixed; inset: 0; background: rgba(15,32,39,0.85);
-            display: flex; align-items: center; justify-content: center;
-            padding: 20px; z-index: 20;
-      }
-      .overlay .modal {
-            background: #fff; border-radius: 14px; padding: 32px;
-            max-width: 480px; width: 100%; text-align: center;
-      }
-      .overlay .modal h2 { margin-top: 0; color: var(--navy); }
-      .overlay .rating { font-size: 1.4rem; font-weight: 800; color: var(--teal); margin: 10px 0 20px; }
-      .hidden { display: none !important; }
-    </style>
-  </head>
-  <body>
+  .overlay {
+    position: fixed; inset: 0; background: rgba(15,32,39,0.85);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; z-index: 20;
+  }
+  .overlay .modal {
+    background: #fff; border-radius: 14px; padding: 32px;
+    max-width: 480px; width: 100%; text-align: center;
+  }
+  .overlay .modal h2 { margin-top: 0; color: var(--navy); }
+  .overlay .rating { font-size: 1.4rem; font-weight: 800; color: var(--teal); margin: 10px 0 20px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
 
-    <header>
-        <h1>🏢 Deal or No Deal — CRE Edition</h1>
-      <div class="stats">
-          <div><span class="val" id="statRound">1 / 20</span>span>Round</div>
-          <div><span class="val" id="statCash">$0</span>span>Cash</div>
-          <div><span class="val" id="statNetWorth">$0</span>span>Net Worth</div>
-          <div><span class="mood-badge" id="statMood">Neutral</span>span></div>
-      </div>
-    </header>
-  
-  <main>
+<header>
+  <h1>🏢 Deal or No Deal — CRE Edition</h1>
+  <div class="stats">
+    <div><span class="val" id="statRound">1 / 20</span>Round</div>
+    <div><span class="val" id="statCash">$0</span>Cash</div>
+    <div><span class="val" id="statNetWorth">$0</span>Net Worth</div>
+    <div><span class="mood-badge" id="statMood">Neutral</span></div>
+  </div>
+</header>
 
-      <section class="panel" id="dealPanel">
-            <h2>On the Market</h2>
-            <div id="dealCardWrap"></div>
-      </section>section>
+<main>
 
-      <section class="panel">
-            <h2>Your Portfolio</h2>
-            <div id="portfolioList"><p class="empty-note">You don't own any properties yet.</p>p></div>
-            <h2 style="margin-top:22px;">Activity Log</h2>
-            <div class="log" id="logList"></div>
-      </section>section>
+  <section class="panel" id="dealPanel">
+    <h2>On the Market</h2>
+    <div id="dealCardWrap"></div>
+  </section>
 
-  </main>
+  <section class="panel">
+    <h2>Your Portfolio</h2>
+    <div id="portfolioList"><p class="empty-note">You don't own any properties yet.</p></div>
+    <h2 style="margin-top:22px;">Activity Log</h2>
+    <div class="log" id="logList"></div>
+  </section>
 
-    <div class="overlay hidden" id="endOverlay">
-        <div class="modal">
-              <h2>Game Over</h2>
-            <p>Final Net Worth</p>
-            <div class="rating" id="finalNetWorth">$0</div>
-            <p id="finalRatingText"></p>
-            <p style="font-size:0.85rem;color:#6c7a81;" id="bestEverText"></p>
-            <button class="btn-restart" onclick="restartGame()">Play Again</button>button>
-        </div>
+</main>
+
+<div class="overlay hidden" id="endOverlay">
+  <div class="modal">
+    <h2>Game Over</h2>
+    <p>Final Net Worth</p>
+    <div class="rating" id="finalNetWorth">$0</div>
+    <p id="finalRatingText"></p>
+    <p style="font-size:0.85rem;color:#6c7a81;" id="bestEverText"></p>
+    <button class="btn-restart" onclick="restartGame()">Play Again</button>
+  </div>
+</div>
+
+<p style="text-align:center;"><a href="../scratch.html" style="color:#2c5364;font-weight:bold;text-decoration:none;">&larr; Back to my scratch page</a></p>
+
+<script>
+/* ============================================================
+   Deal or No Deal — CRE Edition
+   A single-file HTML/CSS/JS game built in collaboration with AI
+   for a BYU Intro to IS final project. Vanilla JS, no libraries.
+   ============================================================ */
+
+const TOTAL_ROUNDS = 20;
+const STARTING_CASH = 1500000;
+
+const PROPERTY_TYPES = [
+  { type: "Strip Mall", icon: "🏬", priceRange: [350000, 1200000] },
+  { type: "Office Building", icon: "🏢", priceRange: [500000, 2200000] },
+  { type: "Apartment Complex", icon: "🏘️", priceRange: [600000, 2500000] },
+  { type: "Industrial Warehouse", icon: "🏭", priceRange: [300000, 1500000] },
+  { type: "Self-Storage Facility", icon: "📦", priceRange: [250000, 900000] },
+  { type: "Mixed-Use Building", icon: "🏙️", priceRange: [450000, 1800000] },
+  { type: "Medical Office", icon: "⚕️", priceRange: [400000, 1600000] },
+  { type: "Retail Outparcel", icon: "🏪", priceRange: [200000, 800000] }
+];
+
+const LOCATIONS = [
+  "Downtown Core", "East Side Industrial Park", "Suburban Main Street",
+  "University District", "Riverfront District", "Highway 40 Corridor",
+  "Old Town Historic Block", "North Gateway", "Transit-Oriented Village",
+  "Business Park West"
+];
+
+const GOOD_FLAGS = [
+  "Anchor tenant just signed a 10-year lease renewal",
+  "New light-rail station announced two blocks away",
+  "Occupancy has been 95%+ for the last three years",
+  "Recent roof and HVAC replacement — no deferred maintenance",
+  "Seller is motivated and priced below recent comps",
+  "Surrounding neighborhood is rezoning for higher density"
+];
+
+const BAD_FLAGS = [
+  "Largest tenant's lease expires in under a year",
+  "Deferred maintenance on roof and parking lot",
+  "Vacancy has crept up over the last two years",
+  "Property is priced above recent comparable sales",
+  "A big-box competitor is opening nearby next quarter",
+  "Environmental Phase I report flagged minor soil issues"
+];
+
+let state = {};
+
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function randFloat(min, max) { return Math.random() * (max - min) + min; }
+function pick(arr) { return arr[randInt(0, arr.length - 1)]; }
+function fmtMoney(n) {
+  const sign = n < 0 ? "-" : "";
+  return sign + "$" + Math.abs(Math.round(n)).toLocaleString();
+}
+
+function newGameState() {
+  return {
+    round: 1,
+    cash: STARTING_CASH,
+    portfolio: [],
+    mood: 0, // -1 bearish .. +1 bullish
+    log: [],
+    currentDeal: null,
+    nextId: 1,
+    gameOver: false
+  };
+}
+
+function generateDeal() {
+  const typeInfo = pick(PROPERTY_TYPES);
+  const price = randInt(typeInfo.priceRange[0], typeInfo.priceRange[1]);
+
+  // Hidden quality score 0-100, weighted toward the middle (more realistic deals)
+  let quality = Math.round((Math.random() + Math.random() + Math.random()) / 3 * 100);
+
+  // Flags nudge quality and are shown to the player as hints
+  const numFlags = randInt(1, 3);
+  const flags = [];
+  for (let i = 0; i < numFlags; i++) {
+    const isGood = Math.random() < (quality / 100);
+    if (isGood) {
+      flags.push({ text: pick(GOOD_FLAGS), good: true });
+    } else {
+      flags.push({ text: pick(BAD_FLAGS), good: false });
+    }
+  }
+
+  // Stated NOI loosely tied to quality + noise, expressed as a cap rate
+  const baseCapRate = 0.04 + (quality / 100) * 0.05; // 4%-9% range tied to quality
+  const noiseCapRate = baseCapRate + randFloat(-0.015, 0.015); // visible noise so numbers aren't a perfect tell
+  const statedNOI = Math.round(price * noiseCapRate);
+  const occupancy = Math.min(99, Math.max(55, Math.round(quality * 0.85 + randInt(-8, 8))));
+  const yearBuilt = randInt(1975, 2023);
+
+  return {
+    id: null,
+    type: typeInfo.type,
+    icon: typeInfo.icon,
+    location: pick(LOCATIONS),
+    price: price,
+    statedNOI: statedNOI,
+    capRate: (statedNOI / price * 100).toFixed(1),
+    occupancy: occupancy,
+    yearBuilt: yearBuilt,
+    quality: quality,
+    flags: flags
+  };
+}
+
+function renderHeader() {
+  document.getElementById("statRound").textContent = Math.min(state.round, TOTAL_ROUNDS) + " / " + TOTAL_ROUNDS;
+  document.getElementById("statCash").textContent = fmtMoney(state.cash);
+  const portfolioValue = state.portfolio.reduce((sum, p) => sum + p.currentValue, 0);
+  document.getElementById("statNetWorth").textContent = fmtMoney(state.cash + portfolioValue);
+
+  const moodEl = document.getElementById("statMood");
+  if (state.mood > 0.3) { moodEl.textContent = "Bullish"; moodEl.style.background = "#1e8a4c"; }
+  else if (state.mood < -0.3) { moodEl.textContent = "Bearish"; moodEl.style.background = "#c0392b"; }
+  else { moodEl.textContent = "Neutral"; moodEl.style.background = "#6c7a81"; }
+  moodEl.style.color = "#fff";
+}
+
+function renderDeal() {
+  const wrap = document.getElementById("dealCardWrap");
+  const d = state.currentDeal;
+  if (!d) { wrap.innerHTML = ""; return; }
+
+  let flagsHtml = d.flags.map(f =>
+    `<li class="${f.good ? 'flag-good' : 'flag-bad'}">${f.good ? '✓' : '⚠'} ${f.text}</li>`
+  ).join("");
+
+  const affordable = state.cash >= d.price;
+
+  wrap.innerHTML = `
+    <span class="deal-type">${d.icon} ${d.type}</span>
+    <div class="deal-name">${d.type} &mdash; ${d.location}</div>
+    <div class="deal-loc">Built ${d.yearBuilt}</div>
+    <div class="deal-grid">
+      <div><div class="label">Asking Price</div><div class="value">${fmtMoney(d.price)}</div></div>
+      <div><div class="label">Stated Cap Rate</div><div class="value">${d.capRate}%</div></div>
+      <div><div class="label">Stated NOI / yr</div><div class="value">${fmtMoney(d.statedNOI)}</div></div>
+      <div><div class="label">Occupancy</div><div class="value">${d.occupancy}%</div></div>
     </div>
-  
-  <p style="text-align:center;"><a href="../scratch.html" style="color:#2c5364;font-weight:bold;text-decoration:none;">&larr; Back to my scratch page</a>a></p>
-  
-  <script>
-    /* ============================================================
-       Deal or No Deal — CRE Edition
-          A single-file HTML/CSS/JS game built in collaboration with AI
-             for a BYU Intro to IS final project. Vanilla JS, no libraries.
-                ============================================================ */
+    <ul class="flags">${flagsHtml}</ul>
+    <div class="btn-row">
+      <button class="btn-buy" id="buyBtn" ${affordable ? "" : "disabled"}>${affordable ? "Buy This Property" : "Not Enough Cash"}</button>
+      <button class="btn-pass" id="passBtn">Pass</button>
+    </div>
+  `;
 
-    const TOTAL_ROUNDS = 20;
-    const STARTING_CASH = 1500000;
+  document.getElementById("buyBtn").onclick = () => decide(true);
+  document.getElementById("passBtn").onclick = () => decide(false);
+}
 
-    const PROPERTY_TYPES = [
-      { type: "Strip Mall", icon: "🏬", priceRange: [350000, 1200000] },
-      { type: "Office Building", icon: "🏢", priceRange: [500000, 2200000] },
-      { type: "Apartment Complex", icon: "🏘️", priceRange: [600000, 2500000] },
-      { type: "Industrial Warehouse", icon: "🏭", priceRange: [300000, 1500000] },
-      { type: "Self-Storage Facility", icon: "📦", priceRange: [250000, 900000] },
-      { type: "Mixed-Use Building", icon: "🏙️", priceRange: [450000, 1800000] },
-      { type: "Medical Office", icon: "⚕️", priceRange: [400000, 1600000] },
-      { type: "Retail Outparcel", icon: "🏪", priceRange: [200000, 800000] }
-      ];
+function renderPortfolio() {
+  const list = document.getElementById("portfolioList");
+  if (state.portfolio.length === 0) {
+    list.innerHTML = '<p class="empty-note">You don\'t own any properties yet.</p>';
+    return;
+  }
+  list.innerHTML = state.portfolio.map(p => {
+    const gain = p.currentValue - p.purchasePrice;
+    const gainClass = gain >= 0 ? "pos" : "neg";
+    return `
+      <div class="portfolio-item">
+        <div>
+          <div class="pi-name">${p.icon} ${p.type}</div>
+          <div class="pi-meta">${p.location} &bull; bought ${fmtMoney(p.purchasePrice)}</div>
+          <div class="pi-meta ${gainClass}">Now worth ${fmtMoney(p.currentValue)} (${gain >= 0 ? "+" : ""}${fmtMoney(gain)})</div>
+        </div>
+        <button class="btn-sell" onclick="sellProperty(${p.id})">Sell</button>
+      </div>
+    `;
+  }).join("");
+}
 
-    const LOCATIONS = [
-        "Downtown Core", "East Side Industrial Park", "Suburban Main Street",
-        "University District", "Riverfront District", "Highway 40 Corridor",
-        "Old Town Historic Block", "North Gateway", "Transit-Oriented Village",
-        "Business Park West"
-      ];
+function renderLog() {
+  const logEl = document.getElementById("logList");
+  logEl.innerHTML = state.log.slice().reverse().map(entry =>
+    `<div class="${entry.cls}">${entry.text}</div>`
+  ).join("");
+}
 
-    const GOOD_FLAGS = [
-        "Anchor tenant just signed a 10-year lease renewal",
-        "New light-rail station announced two blocks away",
-        "Occupancy has been 95%+ for the last three years",
-        "Recent roof and HVAC replacement — no deferred maintenance",
-        "Seller is motivated and priced below recent comps",
-        "Surrounding neighborhood is rezoning for higher density"
-      ];
+function addLog(text, cls) {
+  state.log.push({ text, cls: cls || "" });
+}
 
-    const BAD_FLAGS = [
-        "Largest tenant's lease expires in under a year",
-        "Deferred maintenance on roof and parking lot",
-        "Vacancy has crept up over the last two years",
-        "Property is priced above recent comparable sales",
-        "A big-box competitor is opening nearby next quarter",
-        "Environmental Phase I report flagged minor soil issues"
-      ];
+function decide(buy) {
+  const d = state.currentDeal;
+  if (buy && state.cash < d.price) {
+    // Safety net: never allow a purchase the player can't afford,
+    // even if this were somehow triggered outside the disabled button.
+    buy = false;
+  }
+  if (buy) {
+    state.cash -= d.price;
+    const owned = {
+      id: state.nextId++,
+      type: d.type,
+      icon: d.icon,
+      location: d.location,
+      purchasePrice: d.price,
+      currentValue: d.price,
+      statedNOI: d.statedNOI,
+      quality: d.quality,
+      occupancy: d.occupancy
+    };
+    state.portfolio.push(owned);
+    addLog(`Round ${state.round}: Bought ${d.type} in ${d.location} for ${fmtMoney(d.price)}.`, "");
+  } else {
+    addLog(`Round ${state.round}: Passed on ${d.type} in ${d.location}.`, "");
+  }
+  advanceRound();
+}
 
-    let state = {};
+function sellProperty(id) {
+  const idx = state.portfolio.findIndex(p => p.id === id);
+  if (idx === -1) return;
+  const p = state.portfolio[idx];
+  state.cash += p.currentValue;
+  const gain = p.currentValue - p.purchasePrice;
+  addLog(`Sold ${p.type} in ${p.location} for ${fmtMoney(p.currentValue)} (${gain >= 0 ? "profit" : "loss"} of ${fmtMoney(Math.abs(gain))}).`, gain >= 0 ? "pos" : "neg");
+  state.portfolio.splice(idx, 1);
+  renderPortfolio();
+  renderHeader();
+  renderLog();
+  saveState();
+}
 
-    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
-    function randFloat(min, max) { return Math.random() * (max - min) + min; }
-    function pick(arr) { return arr[randInt(0, arr.length - 1)]; }
-    function fmtMoney(n) {
-        const sign = n < 0 ? "-" : "";
-        return sign + "$" + Math.abs(Math.round(n)).toLocaleString();
+function advanceRound() {
+  // Shift market mood as a random walk, clipped to [-1, 1]
+  state.mood = Math.max(-1, Math.min(1, state.mood + randFloat(-0.35, 0.35)));
+
+  // Resolve rent + appreciation for every owned property
+  state.portfolio.forEach(p => {
+    const qualityFactor = p.quality / 100; // 0..1
+    const rentVariance = randFloat(0.8, 1.2);
+    const rentCollected = Math.round(p.statedNOI * rentVariance * (0.7 + qualityFactor * 0.3));
+    state.cash += rentCollected;
+
+    const appreciation = (state.mood * 0.04) + ((qualityFactor - 0.5) * 0.06) + randFloat(-0.04, 0.04);
+    p.currentValue = Math.max(1000, Math.round(p.currentValue * (1 + appreciation)));
+
+    addLog(`${p.type} (${p.location}) collected ${fmtMoney(rentCollected)} rent this period.`, "pos");
+  });
+
+  state.round++;
+  if (state.round > TOTAL_ROUNDS) {
+    endGame();
+    return;
+  }
+  state.currentDeal = generateDeal();
+  renderHeader();
+  renderDeal();
+  renderPortfolio();
+  renderLog();
+  saveState();
+}
+
+function endGame() {
+  state.gameOver = true;
+  const portfolioValue = state.portfolio.reduce((sum, p) => sum + p.currentValue, 0);
+  const netWorth = state.cash + portfolioValue;
+
+  let best = 0;
+  try {
+    best = parseFloat(localStorage.getItem("cre_best_networth") || "0");
+    if (netWorth > best) {
+      localStorage.setItem("cre_best_networth", String(netWorth));
+      best = netWorth;
     }
+  } catch (e) { /* localStorage unavailable — ignore */ }
 
-    function newGameState() {
-        return {
-              round: 1,
-              cash: STARTING_CASH,
-              portfolio: [],
-              mood: 0, // -1 bearish .. +1 bullish
-              log: [],
-              currentDeal: null,
-              nextId: 1,
-              gameOver: false
-        };
-    }
+  let rating;
+  if (netWorth >= STARTING_CASH * 2.2) rating = "🏆 Real Estate Mogul";
+  else if (netWorth >= STARTING_CASH * 1.5) rating = "📈 Sharp Investor";
+  else if (netWorth >= STARTING_CASH * 1.05) rating = "👍 Solid Operator";
+  else if (netWorth >= STARTING_CASH * 0.8) rating = "😬 Rough Cycle";
+  else rating = "📉 Should've Passed More";
 
-    function generateDeal() {
-        const typeInfo = pick(PROPERTY_TYPES);
-        const price = randInt(typeInfo.priceRange[0], typeInfo.priceRange[1]);
+  document.getElementById("finalNetWorth").textContent = fmtMoney(netWorth);
+  document.getElementById("finalRatingText").textContent = rating + " — started with " + fmtMoney(STARTING_CASH) + ".";
+  document.getElementById("bestEverText").textContent = best > 0 ? ("Best net worth on this device: " + fmtMoney(best)) : "";
+  document.getElementById("endOverlay").classList.remove("hidden");
+}
 
-        // Hidden quality score 0-100, weighted toward the middle (more realistic deals)
-        let quality = Math.round((Math.random() + Math.random() + Math.random()) / 3 * 100);
+function saveState() {
+  try {
+    localStorage.setItem("cre_game_state", JSON.stringify(state));
+  } catch (e) { /* ignore storage errors */ }
+}
 
-        // Flags nudge quality and are shown to the player as hints
-        const numFlags = randInt(1, 3);
-        const flags = [];
-        for (let i = 0; i < numFlags; i++) {
-              const isGood = Math.random() < (quality / 100);
-              if (isGood) {
-                      flags.push({ text: pick(GOOD_FLAGS), good: true });
-              } else {
-                      flags.push({ text: pick(BAD_FLAGS), good: false });
-              }
-        }
+function restartGame() {
+  state = newGameState();
+  state.currentDeal = generateDeal();
+  document.getElementById("endOverlay").classList.add("hidden");
+  renderHeader();
+  renderDeal();
+  renderPortfolio();
+  renderLog();
+  saveState();
+}
 
-        // Stated NOI loosely tied to quality + noise, expressed as a cap rate
-        const baseCapRate = 0.04 + (quality / 100) * 0.05; // 4%-9% range tied to quality
-        const noiseCapRate = baseCapRate + randFloat(-0.015, 0.015); // visible noise so numbers aren't a perfect tell
-        const statedNOI = Math.round(price * noiseCapRate);
-        const occupancy = Math.min(99, Math.max(55, Math.round(quality * 0.85 + randInt(-8, 8))));
-        const yearBuilt = randInt(1975, 2023);
-
-        return {
-              id: null,
-              type: typeInfo.type,
-              icon: typeInfo.icon,
-              location: pick(LOCATIONS),
-              price: price,
-              statedNOI: statedNOI,
-              capRate: (statedNOI / price * 100).toFixed(1),
-              occupancy: occupancy,
-              yearBuilt: yearBuilt,
-              quality: quality,
-              flags: flags
-        };
-    }
-
-    function renderHeader() {
-        document.getElementById("statRound").textContent = Math.min(state.round, TOTAL_ROUNDS) + " / " + TOTAL_ROUNDS;
-        document.getElementById("statCash").textContent = fmtMoney(state.cash);
-        const portfolioValue = state.portfolio.reduce((sum, p) => sum + p.currentValue, 0);
-        document.getElementById("statNetWorth").textContent = fmtMoney(state.cash + portfolioValue);
-
-        const moodEl = document.getElementById("statMood");
-        if (state.mood > 0.3) { moodEl.textContent = "Bullish"; moodEl.style.background = "#1e8a4c"; }
-        else if (state.mood < -0.3) { moodEl.textContent = "Bearish"; moodEl.style.background = "#c0392b"; }
-        else { moodEl.textContent = "Neutral"; moodEl.style.background = "#6c7a81"; }
-        moodEl.style.color = "#fff";
-    }
-
-    function renderDeal() {
-        const wrap = document.getElementById("dealCardWrap");
-        const d = state.currentDeal;
-        if (!d) { wrap.innerHTML = ""; return; }
-
-        let flagsHtml = d.flags.map(f =>
-              `<li class="${f.good ? 'flag-good' : 'flag-bad'}">${f.good ? '✓' : '⚠'} ${f.text}</li>`
-                                      ).join("");
-
-        const affordable = state.cash >= d.price;
-
-        wrap.innerHTML = `
-            <span class="deal-type">${d.icon} ${d.type}</span>
-                <div class="deal-name">${d.type} &mdash; ${d.location}</div>
-                    <div class="deal-loc">Built ${d.yearBuilt}</div>
-                        <div class="deal-grid">
-                              <div><div class="label">Asking Price</div><div class="value">${fmtMoney(d.price)}</div></div>
-                                    <div><div class="label">Stated Cap Rate</div><div class="value">${d.capRate}%</div></div>
-                                          <div><div class="label">Stated NOI / yr</div><div class="value">${fmtMoney(d.statedNOI)}</div></div>
-                                                <div><div class="label">Occupancy</div><div class="value">${d.occupancy}%</div></div>
-                                                    </div>
-                                                        <ul class="flags">${flagsHtml}</ul>
-                                                            <div class="btn-row">
-                                                                  <button class="btn-buy" id="buyBtn" ${affordable ? "" : "disabled"}>${affordable ? "Buy This Property" : "Not Enough Cash"}</button>
-                                                                        <button class="btn-pass" id="passBtn">Pass</button>
-                                                                            </div>
-                                                                              `;
-
-        document.getElementById("buyBtn").onclick = () => decide(true);
-        document.getElementById("passBtn").onclick = () => decide(false);
-    }
-
-    function renderPortfolio() {
-        const list = document.getElementById("portfolioList");
-        if (state.portfolio.length === 0) {
-              list.innerHTML = '<p class="empty-note">You don\'t own any properties yet.</p>';
-              return;
-        }
-        list.innerHTML = state.portfolio.map(p => {
-              const gain = p.currentValue - p.purchasePrice;
-              const gainClass = gain >= 0 ? "pos" : "neg";
-              return `
-                    <div class="portfolio-item">
-                            <div>
-                                      <div class="pi-name">${p.icon} ${p.type}</div>
-                                                <div class="pi-meta">${p.location} &bull; bought ${fmtMoney(p.purchasePrice)}</div>
-                                                          <div class="pi-meta ${gainClass}">Now worth ${fmtMoney(p.currentValue)} (${gain >= 0 ? "+" : ""}${fmtMoney(gain)})</div>
-                                                                  </div>
-                                                                          <button class="btn-sell" onclick="sellProperty(${p.id})">Sell</button>
-                                                                                </div>
-                                                                                    `;
-        }).join("");
-    }
-
-    function renderLog() {
-        const logEl = document.getElementById("logList");
-        logEl.innerHTML = state.log.slice().reverse().map(entry =>
-              `<div class="${entry.cls}">${entry.text}</div>`
-                                                            ).join("");
-    }
-
-    function addLog(text, cls) {
-        state.log.push({ text, cls: cls || "" });
-    }
-
-    function decide(buy) {
-        const d = state.currentDeal;
-        if (buy && state.cash < d.price) {
-              // Safety net: never allow a purchase the player can't afford,
-              // even if this were somehow triggered outside the disabled button.
-              buy = false;
-        }
-        if (buy) {
-              state.cash -= d.price;
-              const owned = {
-                      id: state.nextId++,
-                      type: d.type,
-                      icon: d.icon,
-                      location: d.location,
-                      purchasePrice: d.price,
-                      currentValue: d.price,
-                      statedNOI: d.statedNOI,
-                      quality: d.quality,
-                      occupancy: d.occupancy
-              };
-              state.portfolio.push(owned);
-              addLog(`Round ${state.round}: Bought ${d.type} in ${d.location} for ${fmtMoney(d.price)}.`, "");
-        } else {
-              addLog(`Round ${state.round}: Passed on ${d.type} in ${d.location}.`, "");
-        }
-        advanceRound();
-    }
-
-    function sellProperty(id) {
-        const idx = state.portfolio.findIndex(p => p.id === id);
-        if (idx === -1) return;
-        const p = state.portfolio[idx];
-        state.cash += p.currentValue;
-        const gain = p.currentValue - p.purchasePrice;
-        addLog(`Sold ${p.type} in ${p.location} for ${fmtMoney(p.currentValue)} (${gain >= 0 ? "profit" : "loss"} of ${fmtMoney(Math.abs(gain))}).`, gain >= 0 ? "pos" : "neg");
-        state.portfolio.splice(idx, 1);
-        renderPortfolio();
-        renderHeader();
-        renderLog();
-        saveState();
-    }
-
-    function advanceRound() {
-        // Shift market mood as a random walk, clipped to [-1, 1]
-        state.mood = Math.max(-1, Math.min(1, state.mood + randFloat(-0.35, 0.35)));
-
-        // Resolve rent + appreciation for every owned property
-        state.portfolio.forEach(p => {
-              const qualityFactor = p.quality / 100; // 0..1
-              const rentVariance = randFloat(0.8, 1.2);
-              const rentCollected = Math.round(p.statedNOI * rentVariance * (0.7 + qualityFactor * 0.3));
-              state.cash += rentCollected;
-
-              const appreciation = (state.mood * 0.04) + ((qualityFactor - 0.5) * 0.06) + randFloat(-0.04, 0.04);
-              p.currentValue = Math.max(1000, Math.round(p.currentValue * (1 + appreciation)));
-
-              addLog(`${p.type} (${p.location}) collected ${fmtMoney(rentCollected)} rent this period.`, "pos");
-        });
-
-        state.round++;
-        if (state.round > TOTAL_ROUNDS) {
-              endGame();
-              return;
-        }
-        state.currentDeal = generateDeal();
-        renderHeader();
-        renderDeal();
-        renderPortfolio();
-        renderLog();
-        saveState();
-    }
-
-    function endGame() {
-        state.gameOver = true;
-        const portfolioValue = state.portfolio.reduce((sum, p) => sum + p.currentValue, 0);
-        const netWorth = state.cash + portfolioValue;
-
-        let best = 0;
-        try {
-              best = parseFloat(localStorage.getItem("cre_best_networth") || "0");
-              if (netWorth > best) {
-                      localStorage.setItem("cre_best_networth", String(netWorth));
-                      best = netWorth;
-              }
-        } catch (e) { /* localStorage unavailable — ignore */ }
-
-        let rating;
-        if (netWorth >= STARTING_CASH * 2.2) rating = "🏆 Real Estate Mogul";
-        else if (netWorth >= STARTING_CASH * 1.5) rating = "📈 Sharp Investor";
-        else if (netWorth >= STARTING_CASH * 1.05) rating = "👍 Solid Operator";
-        else if (netWorth >= STARTING_CASH * 0.8) rating = "😬 Rough Cycle";
-        else rating = "📉 Should've Passed More";
-
-        document.getElementById("finalNetWorth").textContent = fmtMoney(netWorth);
-        document.getElementById("finalRatingText").textContent = rating + " — started with " + fmtMoney(STARTING_CASH) + ".";
-        document.getElementById("bestEverText").textContent = best > 0 ? ("Best net worth on this device: " + fmtMoney(best)) : "";
-        document.getElementById("endOverlay").classList.remove("hidden");
-    }
-
-    function saveState() {
-        try {
-              localStorage.setItem("cre_game_state", JSON.stringify(state));
-        } catch (e) { /* ignore storage errors */ }
-    }
-
-    function restartGame() {
-        state = newGameState();
-        state.currentDeal = generateDeal();
-        document.getElementById("endOverlay").classList.add("hidden");
-        renderHeader();
-        renderDeal();
-        renderPortfolio();
-        renderLog();
-        saveState();
-    }
-
-    // --- Init ---
-    restartGame();
-  </script>
-  </body>
-</html>html>
-
-  </script></p></h2>
-  </main></div></div></h1>
-    </header>
-  </body>
-  </style></title>
-  </head>
+// --- Init ---
+restartGame();
+</script>
+</body>
+</html>
